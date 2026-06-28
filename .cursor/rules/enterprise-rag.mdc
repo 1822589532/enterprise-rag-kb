@@ -1,0 +1,44 @@
+---
+description: >-
+  企业 RAG 知识库（智知库）项目约束。在 enterprise-rag-kb 目录开发时应用。
+  规格源：docs/AGENT_LOOP_PROMPT.md
+globs: enterprise-rag-kb/**
+alwaysApply: false
+---
+
+# 智知库 Enterprise RAG — Cursor 开发规则
+
+## 规格优先级
+
+1. `docs/AGENT_LOOP_PROMPT.md` — 唯一权威 Loop 规格
+2. `docs/API.md` — API 契约（实现后同步更新）
+3. 本规则文件
+
+## 工程纪律
+
+- Python 3.11+，Pydantic v2，FastAPI 异步
+- 所有 DB / Milvus / Redis / MinIO 操作必须带 `tenant_id`
+- RAG 回答必须返回 `sources[]`；无证据 → 固定拒答文案
+- LLM 调用仅经 LiteLLM；禁止硬编码 API Key
+- 最小可行差异：只改当前 Loop 范围，不提前做 Phase-2
+- 用户未要求时不 git commit
+
+## 自主构建模式
+
+- 从 LOOP-0 顺序执行至 LOOP-8
+- Loop 内禁止 AskQuestion
+- 每 Loop 结束输出 Loop Report（格式见 AGENT_LOOP_PROMPT §2.1）
+- F1–F13 全部 PASS 后输出 BUILD COMPLETE，再询问满意度
+
+## 测试
+
+```powershell
+cd enterprise-rag-kb/backend
+uv run pytest tests -q
+```
+
+## 禁止
+
+- 提交 `.env`、密钥、真实客户文档
+- 复制 GPL 代码块
+- 用 TODO 代替 MVP 必须的可运行实现

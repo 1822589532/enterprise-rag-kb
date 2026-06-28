@@ -1,0 +1,12 @@
+{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "智知库" } },
+    { "path": "pages/upload/upload", "style": { "navigationBarTitleText": "上传文档" } },
+    { "path": "pages/history/history", "style": { "navigationBarTitleText": "历史对话" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "智知库",
+    "navigationBarBackgroundColor": "#ffffff"
+  }
+}
